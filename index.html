@@ -22,6 +22,7 @@ article img{width:73%;height:100%;object-position:center}article:after{backgroun
 .steps{border-top:1px solid #ded9cb;padding-bottom:max(10px,env(safe-area-inset-bottom))}.steps button{flex:1}#next{background:#214838;color:white}
 @media(max-width:740px){html{scrollbar-gutter:auto}nav{gap:0;padding:5px 0;font-size:clamp(18px,5vw,22px)}article{padding:clamp(175px,52vw,315px) 20px 24px}article img{width:100%;height:auto}article:after{background:linear-gradient(transparent 28vw,#152e24 59vw)}article span{font-size:.92em;letter-spacing:.06em}article h1{font-size:48px}.walk{display:block}.front{width:100%;min-height:205px;margin-bottom:15px}.front img{object-position:50% 58%}#grid strong{font-size:.95em;padding:10px 6px}#filters{display:grid;width:100%;grid-template-columns:repeat(4,1fr)}#filters button{padding:4px 0}#box{width:100vw;height:100vh;height:100dvh;border-radius:0}.toolbar,.steps{padding-inline:12px}#story{padding:12px 16px}#share button{margin-bottom:10px}#share img{margin:auto}.big header{gap:4px}.big header b{font-size:18px}.big #size{font-size:20px}}
 @media(max-height:510px) and (orientation:landscape){#box[open]{width:100vw;height:100dvh;grid-template-columns:53% 47%;grid-template-rows:auto 1fr auto;border-radius:0}#box #view{grid-column:1;grid-row:1/4}.toolbar,.steps{padding:5px;gap:5px}.toolbar button,.steps button{padding:4px 7px;font-size:18px}#story{padding:8px}}
+.shrines{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.shrines button{padding:0 0 12px;overflow:hidden;background:#fffdf8;color:#25412f;border-color:#dad6c8}.shrines img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.shrines b{display:block;margin:10px 0 0}#culture h3{color:#813b29;margin:30px 0 0}#culture h3+p{margin-top:7px}#refresh{margin:10px 0} @media(max-width:740px){.shrines{grid-template-columns:repeat(2,1fr)}.big .shrines{grid-template-columns:1fr}}
 </style>
 <header id="top"><b><i>三门</i>广润寺千佛楼</b><button id="size">放大文字</button></header>
 <main><article><img src="img/11.png" alt="绿树掩映中的千佛楼"><div><span>浙江省台州市三门县</span><h1>千佛楼</h1><p>瑞云山南麓，浙江省三门中学校园里，石阶尽头的清代楼阁，就是广润寺千佛楼。</p><a href="#gallery">看照片 · 共12张</a></div></article>
@@ -37,12 +38,21 @@ article img{width:73%;height:100%;object-position:center}article:after{backgroun
 <section><h2>对照读碑</h2><p>楼旁的牌和石阶下的碑，分别讲了什么？点开照片，沿着题字细看。</p>
 <div class="pair"><figure><button onclick="openPhoto(0)"><img src="img/0.jpg" alt="点开文保牌全图" style="object-position:50% 45%"></button><figcaption><b>看牌上的小字</b><br>“千佛楼”下方写有“始建于晋兴宁”。再读重修碑，开篇讲的正是广润寺的早期历史。</figcaption></figure>
 <figure><button onclick="openPhoto(4)"><img src="img/4.jpg" alt="点开重修碑全图" style="object-position:100% 52%"></button><figcaption><b>从右边第一列读起</b><br>碑题为《重修广润寺千佛楼碑记》。碑末的2005年是立碑之年。沿着碑文往左读，还能找到“侨光分校”和“三门中学”的名字。</figcaption></figure></div></section><section id="history"><h2>一楼往事</h2><p>从东晋的普济院，到今天的三门中学。点开年份，读一段往事。</p><div id="years"></div></section>
-<section id="culture"><h2>读懂佛龛</h2><p>龛（kān），读音同“堪”，是安放造像的空间。看千佛龛时，不妨先看一尊小像，再把目光移向整面佛龛。一个个小格横竖相连，灯光映在一排排造像上。</p><p>全堂佛龛又是另一种布局。大小不同的造像分层安放，龛顶题着“正法久住”。转到观音龛前，看看蓝色背景前的造像，再找一找上方的“普渡众生”。</p><button onclick="filterBy('造像');location.hash='gallery'">看造像照片</button></section>
+<section id="culture"><h2>楼内造像与佛龛</h2><p>龛（kān）是安放造像的空间。点开下面四张照片，从成排的小玉佛看到供桌后的造像。</p>
+<div class="shrines">
+<button onclick="openShrine(1)"><img src="img/1.jpg" alt=""><b>千佛龛</b>千尊玉佛</button>
+<button onclick="openShrine(7)"><img src="img/7.jpg" alt=""><b>释迦牟尼像</b>金色背光</button>
+<button onclick="openShrine(9)"><img src="img/9.jpg" alt=""><b>全堂佛龛</b>正法久住</button>
+<button onclick="openShrine(10)"><img src="img/10.jpg" alt=""><b>观音佛龛</b>普渡众生</button>
+</div>
+<h3>一排玉佛，曾经转过弯</h3><p>2006年，益行法师从缅甸迎请千尊玉佛。最初的龛柜排成“弓”字形。到了2013年，大家筹集五万余元重做佛龛，才有了今天一字排开的模样。</p>
+<h3>从樟木雕像到今天的坐佛</h3><p>看正中的释迦牟尼像，沿着肩头往上看，环绕佛身的金色装饰叫作背光。这里早先供奉的是临海工匠在2006年雕成的樟木像。十五年后，木像因受潮腐朽而更换，释照兴法师请来了新的塑钢佛像。</p>
+<h3>两方匾额，两处佛龛</h3><p>全堂佛龛和观音佛龛都以蓝色为底。看龛顶的金字，就能分辨出两处。“正法久住”下方是全堂造像，“普渡众生”下方是观音龛。</p><p>全堂造像由当地民众在1993年捐赠。早年，平日安放在图书馆里的造像，每到春节便被请到楼中。2013年，全堂造像有了新龛。2025年，造像又经过修整，重新贴金。</p></section>
 <section id="visit"><h2>参观提示</h2><p>广润寺千佛楼位于浙江省台州市三门县海游街道，瑞云山南麓的浙江省三门中学校园内。</p><p>校园有日常教学安排。到访前请先向学校了解开放情况，入校后请保持安静，勿触摸碑刻和造像，拍照时请避开师生。</p></section><section id="share"><h2>分享给亲友</h2><p>微信里打开后，点右上角“···”，选择“发送给朋友”。也可以长按保存二维码，发到聊天或朋友圈。</p>
 <img src="qr.png" width="260" style="max-width:100%;display:block" alt="扫码看广润寺千佛楼"><p style="overflow-wrap:anywhere"><a href="https://sanmen-qianfolou.vercel.app/">https://sanmen-qianfolou.vercel.app/</a></p>
 <button id="copylink">复制链接</button> <button id="copytext">复制微信介绍</button><p id="notice" role="status"></p>
 <p id="intro">浙江省台州市三门县，三门中学的校园里有一座清代楼阁——广润寺千佛楼。跟着12张照片，走过千佛楼的长廊，读读楼前的石碑，看看一座古寺与一所学校怎样有了交集。打开后点“放大文字”，就能用大字阅读。</p></section></main>
-<footer><a href="#top">返回顶部</a>　<span id="state"></span></footer>
+<footer><div id="refresh" hidden><button onclick="location.reload()">新版导览已备好，点此更新</button></div><a href="#top">返回顶部</a>　<span id="state" role="status"></span></footer>
 <dialog id="box" aria-labelledby="caption"><div class="toolbar"><span id="count"></span><button id="zoom">放大</button><button id="closePhoto">关闭</button></div><div id="view"></div><div id="story" tabindex="0" aria-live="polite"><h3 id="caption"></h3><p id="desc"></p></div><div class="steps"><button id="prev">上一张</button><button id="next">下一张</button></div></dialog>
 <script src="content.js"></script><script>
 const $=id=>document.getElementById(id)
@@ -54,6 +64,7 @@ $('copytext').onclick=()=>copyShare(true)
 let list,pos
 function pic(i,t){if(i===11)return '<img src="img/11.png" alt="庭前望楼">';return '<img src="img/'+i+'.jpg" alt="'+t+'" '+([3,4,5].includes(i)?'style="clip-path:inset(0 0 '+(i===3?10:14)+'% 0);object-position:top"':'')+'>'}
 const boxEl=$('box'),view=$('view')
+function openShrine(i){list=photos.filter(p=>p[2]==='造像');show(list.findIndex(p=>p[0]===i))}
 function openPhoto(i){list=photos;show(photos.findIndex(p=>p[0]===i))}
 function show(n){
  pos=(n+list.length)%list.length
@@ -80,6 +91,18 @@ $('size').onclick=()=>big(!document.body.classList.contains('big'));try{big(loca
 if('IntersectionObserver' in window){
 const obs=new IntersectionObserver(rows=>{for(const r of rows)if(r.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('here',a.hash==='#'+r.target.id))},{rootMargin:'-10% 0px -65% 0px'})
 document.querySelectorAll('nav a').forEach(a=>obs.observe(document.querySelector(a.hash)))}
-if(location.protocol==='file:')$('state').textContent='离线导览'
-else if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('state').textContent='本站图文已缓存').catch(()=>{})
+if(location.protocol==='file:')$('state').innerHTML='离线导览 · <a href="https://sanmen-qianfolou.vercel.app/">联网查看最新版</a>'
+else if('serviceWorker' in navigator){
+ const sw=navigator.serviceWorker
+ let controlled=!!sw.controller
+ sw.addEventListener('controllerchange',()=>{if(controlled)$('refresh').hidden=false;controlled=true})
+ sw.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+  const update=()=>{if(navigator.onLine)reg.update().catch(()=>{})}
+  addEventListener('online',update)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
+  await sw.ready
+  const status=()=>$('state').textContent=navigator.onLine?'图文已保存，可离线浏览':'正在离线浏览'
+  status();for(const e of ['online','offline'])addEventListener(e,status)
+ }).catch(()=>$('state').textContent='离线保存不可用')
+}
 </script></html>
