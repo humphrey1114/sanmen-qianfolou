@@ -6,7 +6,12 @@ body{margin:0;font:20px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Micr
 body.big{font-size:26px}
 .big .mast nav a{font-size:22px}
 .wrap{width:min(1160px,90%);margin-inline:auto}
-p{max-width:40em;margin:0 0 .85em;text-wrap:pretty}
+p{margin:0 0 .85em}
+/* Use the whole column for Chinese prose. Preserve the original alignment of
+   poetry, captions on the cover, and instructions under the QR code. */
+.guide p,.photocard p,#photoText p,#story p,.inscription>p,#years p,#culture>p,#visit p{
+ text-wrap:pretty;line-break:strict;word-break:normal;text-align:justify;text-align-last:start;text-justify:inter-ideograph
+}
 h1,h2,h3,h4,b,.brand,.letterhead{font-family:var(--song)}
 h1,h2,h3,h4{color:var(--pine);line-height:1.38;margin:0;text-wrap:balance}
 h2{font-size:1.82em;display:flex;align-items:center;gap:13px;letter-spacing:.045em}
@@ -55,6 +60,10 @@ section{padding-block:clamp(48px,5vw,80px)}
 .band{background:#efeee6;border-block:1px solid #e1dfd2}
 .walk,.past,.visit{display:grid;align-items:start;gap:var(--gap);grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
 .walk .guide{grid-column:2;grid-row:1}
+@media(min-width:1101px){
+ .walk{grid-template-columns:minmax(0,48fr) minmax(0,52fr)}
+ body:not(.big) .guide>p{font-size:22px;line-height:1.75}
+}
 .walk .front{grid-column:1;grid-row:1;height:clamp(430px,40vw,535px)}
 .guide h2,.past,.shrines+p{margin-bottom:22px}
 .front{border:0;padding:0;overflow:hidden;border-radius:10px;position:relative;width:100%;background:var(--pine)}
@@ -254,6 +263,9 @@ blockquote cite{color:var(--muted);font-style:normal;font-size:max(.9em,18px)}
  :root{--bar:64px;--dock:calc(74px + env(safe-area-inset-bottom));--paper:#fbfaf6;--pine:#103f31}
  html{scrollbar-gutter:auto;scroll-padding-bottom:var(--dock)}
  body{padding-bottom:var(--dock);line-height:1.8}
+ body:not(.big) :is(.guide p,.inscription>p,#years p,#photoText p,#story p,#visit p,#culture>p:not(.hint)){
+  font-size:clamp(20px,5vw,22px);line-height:1.75
+ }
  .mobile{display:block}
  .desktop{display:none}
  .wrap{width:90%}
