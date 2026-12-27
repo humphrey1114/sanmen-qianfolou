@@ -281,18 +281,24 @@ blockquote cite{color:var(--muted);font-style:normal;font-size:max(.9em,18px)}
  .mast nav .ico{display:block;width:25px;height:25px}
  .mast nav a[aria-current]{color:var(--pine);background:#e2ede4;border-radius:9px;font-weight:700}
  .mast nav a[aria-current]:after{top:0;height:3px}
- .hero{background:var(--paper)}
+ .hero{background:var(--paper);--cover-height:clamp(230px,70vw,405px)}
+ /* Reserve the space below the photo for the controls and opening paragraph.
+    svh keeps the image steady when the in-app browser hides its back button. */
+ @supports (height:100svh){
+  .hero{--intro-room:calc(239px + clamp(140px,35vw,154px));--cover-height:clamp(216px,min(76vw,100svh - var(--dock) - var(--intro-room)),405px)}
+  .big .hero{--intro-room:486px}
+ }
  .hero .wrap{width:100%;padding:0;min-height:0;display:block}
- .hero>img{width:100%;height:clamp(286px,76vw,405px);object-position:32% 30%;position:relative}
- .hero:before{height:clamp(286px,76vw,405px);background:linear-gradient(180deg,transparent 20%,#0a241b0d 32%,#0a241be6 86%,#09261bef 100%)}
+ .hero>img{width:100%;height:var(--cover-height);object-position:32% 30%;position:relative}
+ .hero:before{height:var(--cover-height);background:linear-gradient(0deg,#09261bef,#0a241bb8 85px,#061c16a6 144px,transparent 214px)}
  .cover{width:100%;text-align:left}
  .kicker,h1,.cover p{position:absolute;left:5%;margin:0;width:90%;justify-content:flex-start}
- .kicker{top:calc(clamp(286px,76vw,405px) - 145px);color:#f7e1ab;font-weight:550;font-size:18px;letter-spacing:.08em;gap:10px;text-shadow:0 1px 5px #07261d}
+ .kicker{top:calc(var(--cover-height) - 145px);color:#f7e1ab;font-weight:550;font-size:18px;letter-spacing:.08em;gap:10px;text-shadow:0 1px 5px #07261d}
  .kicker:after{width:48px}
  .kicker:before{display:none}
- h1{top:calc(clamp(286px,76vw,405px) - 112px);font-size:55px;text-shadow:0 1px 5px #07261d}
+ h1{top:calc(var(--cover-height) - 112px);font-size:55px;text-shadow:0 1px 5px #07261d}
  h1 i{font-size:14px;margin:2px 0 0 5px;text-shadow:none}
- .cover p,.big .cover p{top:calc(clamp(286px,76vw,405px) - 46px);font-size:18px;line-height:1.6;letter-spacing:.03em}
+ .cover p,.big .cover p{top:calc(var(--cover-height) - 46px);font-size:18px;line-height:1.6;letter-spacing:.03em}
  .start{margin:0 auto;width:90%;padding-top:21px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
  .start a:first-child,.start button.listen{background:var(--pine);border:1px solid var(--pine);color:#fff;font-size:1.04em;border-radius:10px;min-height:60px;padding:8px 6px;gap:9px}
  .start button.listen{background:#fff;color:var(--pine)}
