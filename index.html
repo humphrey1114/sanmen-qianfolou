@@ -109,12 +109,12 @@
   <div class="qr">
    <h2>分享给亲友</h2>
    <img id="qrImage" src="qr.png" alt="广润寺千佛楼导览二维码，长按可保存" width="264" height="264">
-   <p>长按二维码，选择“保存图片”</p>
+   <p>长按二维码，选<span class="saveOption">“保存图片”</span></p>
    <div class="actions"><button class="primary" id="saveQR">保存二维码</button><button id="largeQR">放大查看</button></div>
   </div>
   <div id="visit">
    <h3>微信里怎么分享？</h3>
-   <p>点微信右上角的“···”，选“发送给朋友”。也可以把下面的网址复制给亲友。</p>
+   <p>点微信右上角的“···”，选“转发给朋友”，再选亲友。也可以复制下方链接，粘贴到微信聊天框。</p>
    <a class="address" href="https://qianfolou.cn/">https://qianfolou.cn/</a>
    <div class="actions"><button id="copylink">复制链接</button><button id="copytext">复制介绍和链接</button></div>
    <div id="notice" role="status"></div>
@@ -125,7 +125,7 @@
  </section>
 </main>
 <footer><div class="wrap row"><a href="#top">回到首页 ↑</a><span id="state" role="status"></span><div id="refresh" hidden><button onclick="location.reload()">导览已更新，点此查看</button></div></div></footer>
-<dialog id="qrPanel" aria-label="千佛楼二维码"><button id="closeQR">关闭</button><h3>广润寺千佛楼</h3><img id="largeCode" src="qr.png" alt="广润寺千佛楼二维码"><p>长按二维码，选择“保存图片”。如果没有弹出菜单，可以截屏保存。</p><a id="qrDownload" download="广润寺千佛楼二维码.png">下载原图</a></dialog>
+<dialog id="qrPanel" aria-label="千佛楼二维码"><button id="closeQR">关闭</button><h3>广润寺千佛楼</h3><img id="largeCode" src="qr.png" alt="广润寺千佛楼二维码"><p>长按二维码，选<span class="saveOption">“保存图片”</span>。如果没有弹出菜单，可以截屏保存。</p><a id="qrDownload" download="广润寺千佛楼二维码.png">下载原图</a></dialog>
 <dialog id="box" aria-labelledby="caption">
  <div class="toolbar"><span id="count"></span><button id="storySize" aria-pressed="false">大字</button><button id="zoom" aria-label="放大照片">放大</button><button id="closePhoto">关闭</button></div>
  <div id="view" tabindex="0" aria-label="照片"></div>
@@ -135,11 +135,11 @@
 <template id="record">
  <details id="reply-2004">
   <summary>查看原件</summary>
+  <div class="actions"><button id="zoomScans" aria-controls="paper" aria-pressed="false">放大原件</button><button id="closeRecord">收起原件</button></div>
   <div id="paper" tabindex="0" aria-label="修缮档案两页原件">
    <img src="records/2004-81-1.jpg" alt="修缮档案原件第1页" width="1261" height="1516" loading="eager" fetchpriority="low">
    <img src="records/2004-81-2.jpg" alt="修缮档案原件第2页" width="688" height="1036" loading="eager" fetchpriority="low">
   </div>
-  <div class="actions"><button id="zoomScans" aria-pressed="false">放大原件</button><button id="closeRecord">收起原件</button></div>
  </details>
 </template>
 <script src="content.js"></script>

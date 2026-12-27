@@ -1,8 +1,15 @@
 const $=id=>document.getElementById(id)
+const inWeChat=/MicroMessenger/i.test(navigator.userAgent)
+const appleTouch=/iPhone|iPad|iPod/i.test(navigator.userAgent)||
+ (/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1)
+if(appleTouch){
+ for(const label of document.querySelectorAll('.saveOption'))label.textContent='「保存到“照片”」'
+}
 const qrSource=$('qrImage').src
 $('qrDownload').href=qrSource
+if(inWeChat)$('qrDownload').hidden=true
 let qrFile
-if(navigator.canShare&&navigator.share){
+if(!inWeChat&&navigator.canShare&&navigator.share){
  fetch(qrSource).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>{
  const file=new File([blob],'广润寺千佛楼二维码.png',{type:'image/png'})
  if(navigator.canShare({files:[file]}))qrFile=file
@@ -12,9 +19,9 @@ function enlargeQR(){if(!$('qrPanel').open)$('qrPanel').showModal()}
 $('closeQR').onclick=()=>$('qrPanel').close()
 $('largeQR').onclick=$('qrImage').onclick=enlargeQR
 $('saveQR').onclick=async()=>{
- if(/MicroMessenger/i.test(navigator.userAgent)){enlargeQR();return}
+ if(inWeChat){enlargeQR();return}
  if(qrFile&&navigator.maxTouchPoints>0){try{await navigator.share({files:[qrFile]});return}catch(e){if(e.name==='AbortError')return}}
- if(/MicroMessenger/i.test(navigator.userAgent)||navigator.maxTouchPoints>0){enlargeQR();return}
+ if(navigator.maxTouchPoints>0){enlargeQR();return}
  $('qrDownload').click()
 }
 async function copyShare(full){
@@ -67,9 +74,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()
 function thumb(i,t=''){
  return '<img loading="lazy" src="'+src('thumb/'+i+'.webp')+'" alt="'+t+'">'
 }
+// Frame these three prints above their lower margin. Keep the sources intact.
+function frame(i,img){
+ return [3,4,5].includes(i)?'<span class="printFrame print-'+i+'">'+img+'</span>':img
+}
 function pic(i,t){
  const path='img/'+i+(i===11?'.png':'.jpg')
- return '<img src="'+(embedded[path]||path)+'" alt="'+t+'">'
+ return frame(i,'<img src="'+(embedded[path]||path)+'" alt="'+t+'">')
 }
 const boxEl=$('box'), view=$('view')
 let list=photos, pos=0, active='全部', start, lastFocus
@@ -167,7 +178,7 @@ function switchPhoto(n){
  const button=$('mainPhoto')
  button.dataset.index=selected
  button.setAttribute('aria-label','放大看'+title)
- button.innerHTML=thumb(id,title).replace('loading="lazy"','loading="eager"')+'<span>'+icon('zoomIcon')+'放大</span>'
+ button.innerHTML=frame(id,thumb(id,title).replace('loading="lazy"','loading="eager"'))+'<span class="enlarge">'+icon('zoomIcon')+'放大</span>'
  $('whichPic').textContent='第'+(selected+1)+'张'
  $('photoText').innerHTML='<div class="row captionLine"><h3>'+title+'</h3><button class="listen" data-track="p'+id+'">听图说</button></div>'+photoNote(description,lian)
  prepareSound($('photoText').querySelector('.listen'))
@@ -251,19 +262,31 @@ for(const img of $('paper').querySelectorAll('img')){
  }
  if(img.complete&&!img.naturalWidth)img.onerror()
 }
+const paper=$('paper')
 reply.ontoggle=()=>{
- if(!reply.open){
-  $('paper').classList.remove('zoom')
+ if(reply.open){
+  reply.scrollIntoView({block:'start'})
+ }else{
+  paper.classList.remove('zoom')
+  paper.scrollLeft=0
   $('zoomScans').textContent='放大原件'
   markPressed($('zoomScans'),false)
  }
 }
 $('zoomScans').onclick=()=>{
- const zoom=$('paper').classList.toggle('zoom')
+ // Keep the same line of the scan below the controls, including on page two.
+ const top=paper.getBoundingClientRect().top
+ const toolbar=reply.querySelector('.actions')
+ const readFrom=toolbar.getBoundingClientRect().bottom
+ const progress=Math.max(0,readFrom-top)/paper.offsetHeight
+ const zoom=paper.classList.toggle('zoom')
  markPressed($('zoomScans'),zoom)
  $('zoomScans').textContent=zoom?'还原大小':'放大原件'
- $('paper').scrollLeft=0
- $('paper').scrollIntoView({block:'start'})
+ paper.scrollLeft=0
+ const mast=$('masthead')
+ const bar=getComputedStyle(mast).position==='sticky'?mast.offsetHeight:0
+ const y=paper.getBoundingClientRect().top+scrollY+progress*paper.offsetHeight
+ window.scrollTo(0,y-bar-toolbar.offsetHeight)
 }
 $('closeRecord').onclick=()=>{
  reply.open=false
