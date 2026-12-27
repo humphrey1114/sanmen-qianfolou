@@ -35,6 +35,44 @@ article div{margin-left:auto;max-width:42%}
 article{padding-top:49vw}
 article:after{background:linear-gradient(transparent 30vw,#152e24 51vw)}
 }
+/* 门厅楹联与原照共用一条说明，切换时保持看图框高度。 */
+.verses{margin:0 14px 12px;background:#193450;color:#ffe4aa;border-radius:6px;padding:9px 12px;line-height:1.55}
+.verse{display:flex;align-items:center;gap:.75em}
+.verse+.verse{margin-top:3px}
+.verse span{font-size:max(16px,.8em);white-space:nowrap;color:#ffedca;border-right:1px solid #b3a584;padding-right:.65em}
+.verse b{font-size:1.14em;letter-spacing:.06em;white-space:nowrap;font-weight:600}
+#grid .credit,#story .credit{color:#314b42;font-size:.94em;line-height:1.6;padding-bottom:10px}
+.credit span{display:block}
+#grid .credit{margin:0 14px 12px;padding:0 0 10px;border-bottom:1px solid #e3ded1}
+#story .verses{margin:0}
+#story .lian{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:12px 24px;margin:8px 0 12px}
+#story .credit{padding:0}
+#grid .photocard .reading{padding-bottom:10px}
+#story .reading{padding-bottom:6px}
+#yinglian{scroll-margin-top:6px}
+@media(min-width:741px) and (max-width:1080px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:741px) and (max-width:950px){.big #grid{grid-template-columns:1fr}}
+@media(max-width:740px),(max-height:510px){
+ #story .lian{display:block}
+ #story .credit{padding-top:8px}
+}
+@media(max-width:420px){
+ .verse{gap:8px}.verse span{padding-right:8px}
+ .verse b{font-size:min(1.14em,6.15vw);letter-spacing:.03em}
+ .verses{padding:8px 10px}
+}
+@media(max-width:365px),(max-height:510px) and (orientation:landscape) and (max-width:740px){
+ .verse b{letter-spacing:0;font-size:min(1.1em,6vw)}
+ .big .verse span{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #story .verse{gap:6px}#story .verse b{font-size:min(1.1em,3.2vw);letter-spacing:0}
+ #story .verse span{font-size:16px;padding-right:6px}
+}
+@media(min-width:951px){.big #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:741px) and (max-width:1260px){#grid .verse{gap:8px}#grid .verse b{letter-spacing:0}}
+@media(min-width:421px) and (max-width:470px){.big .verse{gap:8px}.big .verse b{letter-spacing:0}}
+#story .reading,#story .reading+p{line-height:1.5}
 </style>
 <header id="top"><b><i>三门</i>广润寺千佛楼</b><button id="size">放大文字</button></header>
 <main><article><img fetchpriority="high" src="img/hero.jpg" alt="绿树掩映中的千佛楼"><div><span>浙江省台州市三门县</span><h1>千佛楼</h1><p>瑞云山南麓，浙江省三门中学校园里，石阶尽头的清代楼阁，就是广润寺千佛楼。</p><a href="#gallery">看照片</a></div></article>
@@ -44,7 +82,7 @@ article:after{background:linear-gradient(transparent 30vw,#152e24 51vw)}
 <div class="walk"><button class="front" onclick="openPhoto(3)" aria-label="放大檐下长廊"><img src="img/3.jpg" alt="石板铺地的长廊和檐柱"><span>檐下长廊　＋</span></button>
 <div><p>千佛楼坐北朝南，是一座两层砖木楼阁。站在楼前看，左右宽约21.5米，从前到后深约12.3米。正中一间叫“明间”，紧挨着的两间叫“次间”。再往两边各数一间，正好五开间。</p>
 <details><summary>低头看柱脚</summary><p>顺着石板路走到前廊，木柱下垫着的石头叫柱础。檐下的柱础呈圆形，里面的柱础则是方形。石础把木柱托离地面，减少柱脚与湿地面的接触。</p></details>
-<details><summary>平视看门窗</summary><p>前廊外侧是一排檐柱，柱子上成对悬挂的楹联也叫抱联。廊的里侧是隔扇门。隔扇上半部的格纹让光线透进屋内，和楼上成排的花格窗彼此呼应。</p></details>
+<details><summary>平视看门窗</summary><p>前廊外侧是一排檐柱，柱子上成对悬挂的楹联也叫抱联。廊的里侧是隔扇门。隔扇上半部的格纹让光线透进屋内，和楼上成排的花格窗彼此呼应。</p><button onclick="openPhoto(2)">看门厅楹联</button></details>
 <details><summary>抬头看屋檐</summary><p>从庭前望去，上下两道屋檐清晰可见，叫作重檐。再看两端，屋面收在山墙处，便是硬山顶。明间梁架采用四柱七檩的做法。檩（lǐn）是与屋脊平行、托住椽子的横木。</p></details></div></div></section>
 <section id="gallery"><div class="row"><h2>楼里楼外</h2><div id="filters"></div></div><p>点照片看大图，左右滑动换图。图下的长说明可上下滑动阅读。</p><div id="grid"></div></section>
 <section><h2>对照读碑</h2><p>楼旁的牌和石阶下的碑，分别讲了什么？点开照片，沿着题字细看。</p>
@@ -67,7 +105,7 @@ article:after{background:linear-gradient(transparent 30vw,#152e24 51vw)}
 <button id="copylink">复制链接</button> <button id="copytext">复制微信介绍</button><p id="notice" role="status"></p>
 <p id="intro">浙江省台州市三门县，三门中学的校园里有一座清代楼阁——广润寺千佛楼。跟随镜头，走过千佛楼的长廊，读读楼前的石碑，看看一座古寺与一所学校怎样有了交集。打开后点“放大文字”，就能用大字阅读。</p></section></main>
 <footer><div id="refresh" hidden><button onclick="location.reload()">新版导览已备好，点此更新</button></div><a href="#top">返回顶部</a>　<span id="state" role="status"></span></footer>
-<dialog id="box" aria-labelledby="caption"><div class="toolbar"><span id="count"></span><button id="zoom">放大</button><button id="closePhoto">关闭</button></div><div id="view"></div><div id="story" tabindex="0" aria-live="polite"><h3 id="caption"></h3><p id="desc"></p></div><div class="steps"><button id="prev">上一张</button><button id="next">下一张</button></div></dialog>
+<dialog id="box" aria-labelledby="caption"><div class="toolbar"><span id="count"></span><button id="zoom">放大</button><button id="closePhoto">关闭</button></div><div id="view"></div><div id="story" tabindex="0" aria-live="polite"><h3 id="caption"></h3><div id="desc"></div></div><div class="steps"><button id="prev">上一张</button><button id="next">下一张</button></div></dialog>
 <script src="content.js"></script><script>
 const $=id=>document.getElementById(id)
 const qrSource=$('qrImage').src
@@ -97,12 +135,23 @@ function pic(i,t){if(i===11)return '<img src="img/11.png" alt="庭前望楼">';r
 const boxEl=$('box'),view=$('view')
 function openShrine(i){list=photos.filter(p=>p[2]==='造像');show(list.findIndex(p=>p[0]===i))}
 function openPhoto(i){list=photos;show(photos.findIndex(p=>p[0]===i))}
+function photoNote(text, couplet){
+ if(!couplet)return '<p>'+text+'</p>'
+ const {upper,lower,credit,role,meaning}=couplet
+ return `<div class="lian">
+  <div class="verses">
+   <div class="verse"><span>上联</span><b lang="zh-Hant">${upper}</b></div>
+   <div class="verse"><span>下联</span><b lang="zh-Hant">${lower}</b></div>
+  </div>
+  <div class="credit"><b>${credit}</b><span>${role}</span></div>
+ </div><p class="reading">${text}</p><p>${meaning}</p>`
+}
 function show(n){
  pos=(n+list.length)%list.length
- const [i,t,c,d]=list[pos]
+ const [i,t,c,d,couplet]=list[pos]
  view.className='';$('zoom').textContent='放大';view.innerHTML=pic(i,t)
  $('count').textContent=(pos+1)+' / '+list.length
- $('caption').textContent=t;$('desc').textContent=d
+ $('caption').textContent=t;$('desc').innerHTML=photoNote(d,couplet)
  if(!boxEl.open){boxEl.showModal();document.documentElement.classList.add('locked')}
  view.scrollTo(0,0);$('story').scrollTop=0
 }
@@ -112,7 +161,7 @@ boxEl.onkeydown=e=>{if(!view.classList.contains('zoom')&&['ArrowLeft','ArrowRigh
 let start,active='全部'
 view.ontouchstart=e=>{start=e.touches.length===1&&!view.classList.contains('zoom')?e.touches[0]:null}
 view.ontouchend=e=>{if(!start)return;let x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;start=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.6)show(pos+(x<0?1:-1))}
-function filterBy(c){active=c;list=photos.filter(p=>c==='全部'||p[2]===c);$('grid').innerHTML=list.map(([i,t,c,d],n)=>'<div class="photocard"><button onclick="show('+n+')">'+pic(i,t)+'<strong>'+t+'</strong></button><p>'+d+'</p></div>').join('');for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===c)}
+function filterBy(c){active=c;list=photos.filter(p=>c==='全部'||p[2]===c);$('grid').innerHTML=list.map(([i,t,c,d,couplet],n)=>'<div class="photocard"'+(couplet?' id="yinglian"':'')+'><button onclick="show('+n+')">'+pic(i,t)+'<strong>'+t+'</strong></button>'+photoNote(d,couplet)+'</div>').join('');for(let b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===c)}
 for(let c of ['全部','建筑','造像','碑记']){let b=document.createElement('button');b.textContent=c;b.onclick=()=>filterBy(c);$('filters').append(b)}
 filterBy('全部')
 $('years').innerHTML=events.map(([y,t,d])=>'<details><summary><span>'+y+'</span>'+t+'</summary><p>'+d+'</p></details>').join('')
