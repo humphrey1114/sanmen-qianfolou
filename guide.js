@@ -12,6 +12,7 @@ function enlargeQR(){if(!$('qrPanel').open)$('qrPanel').showModal()}
 $('closeQR').onclick=()=>$('qrPanel').close()
 $('largeQR').onclick=$('qrImage').onclick=enlargeQR
 $('saveQR').onclick=async()=>{
+ if(/MicroMessenger/i.test(navigator.userAgent)){enlargeQR();return}
  if(qrFile&&navigator.maxTouchPoints>0){try{await navigator.share({files:[qrFile]});return}catch(e){if(e.name==='AbortError')return}}
  if(/MicroMessenger/i.test(navigator.userAgent)||navigator.maxTouchPoints>0){enlargeQR();return}
  $('qrDownload').click()
@@ -24,6 +25,48 @@ $('copytext').onclick=()=>copyShare(true)
 
 // The standalone edition supplies the same files here as data URLs.
 const embedded = {}
+const mobile=matchMedia('(max-width:740px)')
+const src=path=>embedded[path]||path
+const audio=$('narrator')
+let playing
+const icon=name=>'<svg class="ico" aria-hidden="true"><use href="#'+name+'"/></svg>'
+function prepareSound(el){
+ el.dataset.label=el.textContent
+ el.innerHTML=icon('soundIcon')+el.dataset.label
+}
+document.querySelectorAll('.listen').forEach(prepareSound)
+function stopSound(){
+ audio.pause()
+ if(playing){
+  playing.innerHTML=icon('soundIcon')+playing.dataset.label
+  playing=null
+ }
+}
+function listen(el){
+ if(playing===el&&!audio.paused){
+  audio.pause()
+  el.innerHTML=icon('soundIcon')+'继续'
+  return
+ }
+ if(playing!==el){
+  stopSound()
+  playing=el
+  audio.src=src('voice/'+el.dataset.track+'.mp3')
+ }
+ el.innerHTML=icon('pauseIcon')+'暂停'
+ const play=audio.play()
+ if(play)play.catch(e=>{
+  if(e.name==='AbortError'||playing!==el)return
+  stopSound()
+  el.textContent='重试听'
+  $('soundStatus').textContent='语音暂时无法播放，请稍后再试'
+ })
+}
+audio.onended=stopSound
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()})
+function thumb(i,t=''){
+ return '<img loading="lazy" src="'+src('thumb/'+i+'.webp')+'" alt="'+t+'">'
+}
 function pic(i,t){
  const path='img/'+i+(i===11?'.png':'.jpg')
  return '<img src="'+(embedded[path]||path)+'" alt="'+t+'">'
@@ -33,11 +76,11 @@ let list=photos, pos=0, active='全部', start, lastFocus
 function photoNote(text,couplet){
  const paragraphs=text.split('\n').map(x=>'<p>'+x+'</p>').join('')
  if(!couplet)return paragraphs
- const {upper,lower,credit,role,meaning}=couplet
+ const {upper,lower,simpleUpper,simpleLower,credit,role,meaning}=couplet
  return `<div class="lian">
   <div class="verses">
-   <div class="verse"><span>上联</span><b lang="zh-Hant">${upper}</b></div>
-   <div class="verse"><span>下联</span><b lang="zh-Hant">${lower}</b></div>
+   <div class="verse"><span>上联</span><b lang="zh-Hant">${upper}</b><small aria-label="简体上联">${simpleUpper}</small></div>
+   <div class="verse"><span>下联</span><b lang="zh-Hant">${lower}</b><small aria-label="简体下联">${simpleLower}</small></div>
   </div>
   <div class="credit"><b>${credit}</b><span>${role}</span></div>
  </div>${paragraphs}<p>${meaning}</p>`
@@ -61,9 +104,11 @@ function reading(value){
 }
 $('reading').onclick=()=>reading(!boxEl.classList.contains('reading'))
 function show(n){
+ stopSound()
  reading(false)
  pos=(n+list.length)%list.length
  const [i,t,c,d,couplet]=list[pos]
+ $('hearPhoto').dataset.track='p'+i
  view.className=''
  $('zoom').textContent='放大'
  $('zoom').setAttribute('aria-label','放大照片')
@@ -82,6 +127,7 @@ function show(n){
 }
 $('closePhoto').onclick=()=>boxEl.close()
 boxEl.onclose=()=>{
+ stopSound()
  document.documentElement.classList.remove('locked')
  if(lastFocus&&lastFocus.isConnected){
   lastFocus.focus({preventScroll:true})
@@ -112,38 +158,62 @@ view.ontouchend=e=>{
  if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.6)show(pos+(x<0?1:-1))
 }
 function galleryItems(){return photos.filter(p=>active==='全部'||p[2]===active)}
-function filterBy(c,expanded=false){
- active=c
+let selected=0
+function switchPhoto(n){
  const items=galleryItems()
- const compact=!expanded&&active==='全部'&&matchMedia('(max-width:740px)').matches
- $('grid').innerHTML=items.map(([i,t,category,d,couplet],n)=>
-  `<div class="photocard" ${couplet?'id="yinglian"':''} ${compact&&n>=3?'hidden':''}>
-    <button data-index="${n}" aria-label="放大看${t}"><span class="thumb pic-${i}">${pic(i,'')}<svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg></span><strong>${t}</strong></button>
-    ${photoNote(d,couplet)}
+ selected=(n+items.length)%items.length
+ const [id,title,category,description,lian]=items[selected]
+ stopSound()
+ const button=$('mainPhoto')
+ button.dataset.index=selected
+ button.setAttribute('aria-label','放大看'+title)
+ button.innerHTML=thumb(id,title).replace('loading="lazy"','loading="eager"')+'<span>'+icon('zoomIcon')+'放大</span>'
+ $('whichPic').textContent='第'+(selected+1)+'张'
+ $('photoText').innerHTML='<div class="row captionLine"><h3>'+title+'</h3><button class="listen" data-track="p'+id+'">听图说</button></div>'+photoNote(description,lian)
+ prepareSound($('photoText').querySelector('.listen'))
+ for(const b of $('grid').querySelectorAll('button')) {
+  if(+b.dataset.index===selected&&mobile.matches)b.setAttribute('aria-current','true')
+  else b.removeAttribute('aria-current')
+ }
+}
+function filterBy(c,pick=0){
+ active=c
+ $('grid').innerHTML=galleryItems().map(([i,t,category,d,couplet],n)=>
+  `<div class="photocard" ${couplet?'id="yinglian"':''}>
+    <button data-index="${n}" aria-label="${mobile.matches?'查看':'放大看'}${t}"><span class="thumb pic-${i}">${thumb(i)}${icon('zoomIcon')}</span><strong>${t}</strong></button>
+    <div class="desktop">${photoNote(d,couplet)}</div>
    </div>`).join('')
- $('more').hidden=!compact
- for(let b of $('filters').children)markPressed(b,b.textContent===c)
+ for(const b of $('filters').children)markPressed(b,b.textContent===c)
+ switchPhoto(pick)
 }
-function expandPhotos(){
- for(const el of document.querySelectorAll('.photocard[hidden]'))el.hidden=false
- $('more').hidden=true
+$('backPic').onclick=()=>switchPhoto(selected-1)
+$('forwardPic').onclick=()=>switchPhoto(selected+1)
+let finger
+$('mainPhoto').ontouchstart=e=>finger=e.touches.length===1?e.touches[0]:null
+$('mainPhoto').ontouchend=e=>{
+ if(!finger)return
+ const dx=e.changedTouches[0].clientX-finger.clientX,dy=e.changedTouches[0].clientY-finger.clientY
+ finger=null
+ if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.5)switchPhoto(selected+(dx<0?1:-1))
 }
-$('more').onclick=()=>{
- const next=document.querySelector('.photocard[hidden] button')
- expandPhotos()
- if(next)next.focus({preventScroll:true})
-}
-for(let c of ['全部','建筑','造像','碑记']){
+for(const c of ['全部','建筑','造像','碑记']){
  const b=document.createElement('button')
  b.textContent=c
- b.onclick=()=>filterBy(c,true)
+ b.onclick=()=>filterBy(c)
  $('filters').append(b)
 }
 filterBy('全部')
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
- if(b.dataset.index!=null){list=galleryItems();show(Number(b.dataset.index))}
+ if(b.matches('.listen'))return listen(b)
+ if(b.dataset.index!=null){
+  if(mobile.matches&&b.closest('#grid')){
+   switchPhoto(+b.dataset.index)
+   $('mainPhoto').focus({preventScroll:true})
+   $('mainPhoto').scrollIntoView({block:'start'})
+  }else{list=galleryItems();show(Number(b.dataset.index))}
+ }
  else if(b.dataset.photo!=null||b.dataset.shrine!=null){
   list=b.dataset.shrine!=null?photos.filter(p=>p[2]==='造像'):photos
   show(list.findIndex(p=>p[0]===Number(b.dataset.photo||b.dataset.shrine)))
@@ -165,61 +235,82 @@ $('expand').onclick=()=>{
  const open=!allOpen()
  entries.forEach(el=>el.open=open)
 }
-function showScans(scan){
- $('transcript').hidden=scan
- $('scans').hidden=!scan
- markPressed($('readText'),!scan)
- markPressed($('readScans'),scan)
- $('switchRecord').textContent=scan?'读批复全文':'看两页原件'
+// Normal JPEGs with an explicit retry for image errors in embedded browsers.
+for(const img of $('paper').querySelectorAll('img')){
+ const initial=img.src
+ const retry=document.createElement('button')
+ retry.hidden=true
+ retry.textContent='重新加载第'+(img===img.parentNode.firstElementChild?1:2)+'页'
+ img.after(retry)
+ img.onerror=()=>{img.hidden=true; retry.hidden=false}
+ img.onload=()=>{img.hidden=false; retry.hidden=true}
+ retry.onclick=()=>{
+  retry.hidden=true
+  img.hidden=false
+  img.src=initial.startsWith('data:')?initial:initial+'?retry='+Date.now()
+ }
+ if(img.complete&&!img.naturalWidth)img.onerror()
 }
-$('readText').onclick=()=>showScans(false)
-$('readScans').onclick=()=>showScans(true)
-$('switchRecord').onclick=()=>{
- showScans($('scans').hidden)
- const button=$('scans').hidden?$('readText'):$('readScans')
- button.focus({preventScroll:true})
- button.scrollIntoView({block:'start'})
+reply.ontoggle=()=>{
+ if(!reply.open){
+  $('paper').classList.remove('zoom')
+  $('zoomScans').textContent='放大原件'
+  markPressed($('zoomScans'),false)
+ }
 }
 $('zoomScans').onclick=()=>{
  const zoom=$('paper').classList.toggle('zoom')
  markPressed($('zoomScans'),zoom)
  $('zoomScans').textContent=zoom?'还原大小':'放大原件'
  $('paper').scrollLeft=0
+ $('paper').scrollIntoView({block:'start'})
 }
 $('closeRecord').onclick=()=>{
  reply.open=false
  reply.querySelector('summary').focus({preventScroll:true})
  repair.scrollIntoView({block:'start'})
 }
-function openAnchor(){
- const id=location.hash.slice(1)
- if(id==='reply-2004'||id==='repair-2004'){
-  repair.open=true
-  reply.open=id==='reply-2004'
- }else if(id==='yinglian'){
-  if(!$('yinglian'))filterBy('全部',true)
-  expandPhotos()
- }else return
- $(id).scrollIntoView({block:'start'})
-}
-addEventListener('hashchange',openAnchor)
-openAnchor()
 const links=[...document.querySelectorAll('nav a')]
-function highlight(){
- let current=''
- for(const a of links)if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.35)current=a.hash
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)current='#share'
+const pages=['building','gallery','history','culture','share']
+const special={'reply-2004':'history','repair-2004':'history','yinglian':'gallery','visit':'share',place:'building'}
+const sectionFor=id=>special[id]||(pages.includes(id)?id:'building')
+function markActive(section){
  for(const a of links){
-  if(a.hash===current)a.setAttribute('aria-current','location')
+  if(a.hash==='#'+section)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
 }
-addEventListener('scroll',highlight,{passive:true})
-addEventListener('resize',()=>{
- if(innerWidth>740&&!$('more').hidden)expandPhotos()
- highlight()
+function route(){
+ const id=location.hash.slice(1)
+ const page=sectionFor(id)
+ stopSound()
+ $('home').hidden=mobile.matches&&page!=='building'
+ for(const k of pages)$(k).hidden=mobile.matches&&page!==k
+ markActive(page)
+ if(id==='reply-2004'||id==='repair-2004'){
+  repair.open=true
+  reply.open=id==='reply-2004'
+ }else if(id==='yinglian')filterBy('全部',photos.findIndex(p=>p[0]===2))
+ if(mobile.matches&&(!special[id]||id==='yinglian'))window.scrollTo(0,0)
+ else if($(id))$(id).scrollIntoView({block:'start'})
+}
+addEventListener('hashchange',route)
+for(const a of links)a.addEventListener('click',e=>{
+ if(a.hash===location.hash){e.preventDefault();route()}
 })
-highlight()
+function highlight(){
+ if(mobile.matches)return
+ let current='building'
+ for(const k of pages)if($(k).getBoundingClientRect().top<innerHeight*.35)current=k
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)current='share'
+ markActive(current)
+}
+addEventListener('scroll',highlight,{passive:true})
+const adapt=()=>{filterBy(active,selected);route()}
+if(mobile.addEventListener)mobile.addEventListener('change',adapt)
+else mobile.addListener(adapt)
+route()
+if(mobile.matches&&['#gallery','#yinglian','#share','#history','#culture','#building'].includes(location.hash))addEventListener('load',()=>window.scrollTo(0,0),{once:true})
 if(location.protocol==='file:')$('state').innerHTML='离线导览 · <a href="https://qianfolou.cn/">联网查看最新版</a>'
 else if('serviceWorker' in navigator){
  const sw=navigator.serviceWorker
@@ -230,7 +321,7 @@ else if('serviceWorker' in navigator){
   addEventListener('online',update)
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})
   await sw.ready
-  const status=()=>$('state').textContent=navigator.onLine?'图文已保存，可离线浏览':'正在离线浏览'
+  const status=()=>$('state').textContent=navigator.onLine?'':'正在离线浏览'
   status();for(const e of ['online','offline'])addEventListener(e,status)
  }).catch(()=>$('state').textContent='离线保存不可用')
 }

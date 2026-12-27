@@ -17,8 +17,14 @@
  <symbol id="zoomIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M7 10h6m-3-3v6m5 2 6 6"/></symbol>
  <symbol id="photoIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 6 7"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="homeIcon" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8M5 8v13h14V8M10 21v-8h4v8"/></symbol>
+ <symbol id="historyIcon" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15M5 9l4 1m6 0 4-1"/></symbol>
+ <symbol id="flowerIcon" viewBox="0 0 24 24"><path d="M12 20Q1 20 1 9q8 0 11 11 3-11 11-11 0 11-11 11ZM7 11Q8 6 12 3q4 3 5 8"/></symbol>
+ <symbol id="shareIcon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/></symbol>
+ <symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
 </svg>
-<header>
+<header id="masthead">
  <div class="mast wrap">
   <a class="brand" href="#top" aria-label="广润寺千佛楼，回到页首">
    <svg aria-hidden="true" width="58" height="44" viewBox="0 0 68 50" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2">
@@ -28,46 +34,58 @@
    </svg>广润寺千佛楼
   </a>
   <nav aria-label="导览目录">
-   <a href="#building"><span>细看</span>建筑</a><a href="#gallery">看图<span>识楼</span></a><a href="#history"><span>一楼</span>往事</a><a href="#culture"><span>楼内</span>佛龛</a><a href="#share"><span>参观与</span>分享</a>
+   <a href="#building"><svg class="ico" aria-hidden="true"><use href="#homeIcon"/></svg>古楼</a>
+   <a href="#gallery"><svg class="ico" aria-hidden="true"><use href="#photoIcon"/></svg>照片</a>
+   <a href="#history"><svg class="ico" aria-hidden="true"><use href="#historyIcon"/></svg>历史</a>
+   <a href="#culture"><svg class="ico" aria-hidden="true"><use href="#flowerIcon"/></svg>佛龛</a>
+   <a href="#share"><svg class="ico" aria-hidden="true"><use href="#shareIcon"/></svg>分享</a>
   </nav>
-  <button id="size" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg><strong>放大文字</strong></button>
+  <button id="size" aria-pressed="false"><strong>放大文字</strong></button>
  </div>
 </header>
 <main>
- <div class="hero">
-  <img src="img/hero.jpg" alt="瑞云山绿树之间，广润寺千佛楼的灰瓦、花窗和红灯笼" fetchpriority="high" width="1320" height="742">
+ <audio id="narrator" preload="none" playsinline></audio>
+ <div id="soundStatus" role="status" class="srOnly"></div>
+ <div class="hero" id="home">
+  <img src="thumb/hero.webp" srcset="thumb/hero.webp 720w, img/hero.jpg 1320w" sizes="(max-width:740px) 230px,100vw" alt="瑞云山绿树之间，广润寺千佛楼的灰瓦、花窗和红灯笼" fetchpriority="high" width="1320" height="742">
   <div class="wrap"><div class="cover">
-   <div class="kicker">浙江三门 · 瑞云山南麓</div>
+   <div class="kicker">浙江省三门中学</div>
    <h1>千佛楼<i>广润</i></h1>
-   <p>三门中学校园里，藏着一座清代楼阁。<br>檐下有联，阶前有碑。</p>
-   <div class="start"><a href="#gallery"><svg class="ico" aria-hidden="true"><use href="#photoIcon"/></svg>看照片</a><a href="#history">读往事<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   <p>瑞云山南麓 · 三门县文物保护单位</p>
+   <div class="start"><a href="#gallery"><svg class="ico" aria-hidden="true"><use href="#photoIcon"/></svg>看照片</a><button class="listen" data-track="building">听介绍</button></div>
   </div></div>
  </div>
  <section class="wrap" id="building">
   <div class="walk">
    <div class="guide">
-    <h2><i aria-hidden="true">壹</i>沿着前廊看古楼</h2>
-    <p id="place">沿着三门中学广润书院北边的石阶往上走，树影里露出一排木格窗。这里是广润寺旧址。古寺留下的千佛楼，1988年被列为三门县文物保护单位。</p>
-    <p>这座清代砖木楼阁坐北朝南，上下两层，正面宽约21.5米，进深约12.3米。从柱子之间数过去，正中一间，两旁各两间，合起来叫“五开间”。</p>
+    <h2>校园里的清代楼阁</h2>
+    <p id="place">三门中学校园里，沿着石阶往上走，先看见灰瓦下的一排花窗，再看见檐下的红灯笼。这里曾是广润寺，留下的这座楼，叫千佛楼。</p>
+    <p>千佛楼坐北朝南，上下两层。正面宽约21.5米，进深约12.3米。1988年，千佛楼被列为三门县文物保护单位。</p>
     <details><summary>低头看柱脚</summary><p>托住木柱的石头叫柱础。前排檐柱下的柱础是圆的，里面的则是方的。木柱有了石头垫脚，就与容易积水的石板地隔开了。</p><button class="link" data-photo="2">看檐柱下的圆石础</button></details>
     <details><summary>平视看门窗和楹联</summary><p>站在廊下，朝里看是木制隔扇门，上半扇透着光，下半扇是实板。转身看檐柱，蓝底金字的抱联一左一右，把门厅框在当中。</p><button class="link" data-photo="2">读鲍贤伦书写的楹联</button></details>
-    <details><summary>抬头看两道屋檐</summary><p>从庭前看，楼上楼下各伸出一道屋檐，叫作重檐。屋面两端收在山墙处，叫作硬山顶。正中一间称为明间，梁架为四柱七檩。檩（lǐn）就是与屋脊平行、托住椽子的横木。</p><button class="link" data-photo="11">看古楼全景</button></details>
+    <details><summary>抬头看两道屋檐</summary><p>从庭前看，楼上楼下各伸出一道屋檐，叫作重檐。屋面两端收在山墙处，叫作硬山顶。数一数檐柱间的空当，正中一间，两旁各两间，这叫五开间。正中一间叫明间，梁架为四柱七檩。檩（lǐn）就是与屋脊平行、托住椽子的横木。</p><button class="link" data-photo="11">看古楼全景</button></details>
    </div>
-   <button class="front" data-photo="3" aria-label="放大看檐下长廊"><img src="img/3.jpg" alt="长廊一侧的朱柱、红灯笼和石板路"><span>檐下长廊<svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg></span></button>
+   <button class="front" data-photo="3" aria-label="放大看檐下长廊"><img src="thumb/3.webp" loading="lazy" alt="长廊一侧的朱柱、红灯笼和石板路"><span>檐下长廊<svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg></span></button>
   </div>
  </section>
  <section class="band" id="gallery"><div class="wrap">
-  <div class="row"><h2><i aria-hidden="true">贰</i>楼里楼外</h2><div id="filters" role="group" aria-label="按类别看照片"></div></div>
-  <p class="hint">点照片看大图，按“读全文”细读图说。</p>
+  <div class="row"><h2>楼里楼外</h2><div id="filters" role="group" aria-label="按类别看照片"></div></div>
+  <p class="hint desktop">点照片看大图，按“读全文”细读图说。</p>
+  <div id="album" class="mobile">
+   <button id="mainPhoto" aria-label="放大照片"></button>
+   <div class="switch"><button id="backPic">上一张</button><span id="whichPic"></span><button id="forwardPic" class="primary">下一张</button></div>
+   <div id="photoText" aria-live="polite"></div>
+   <h3 id="pickTitle">选一张看</h3>
+  </div>
   <div id="grid"></div>
-  <button class="more" id="more" hidden aria-controls="grid">展开全部照片</button>
+
  </div></section>
  <section class="wrap" id="history">
-  <h2><i aria-hidden="true">叁</i>一楼往事</h2>
+  <div class="row"><h2>一楼往事</h2><button class="listen" data-track="history">听历史</button></div>
   <div class="past">
    <div class="inscription">
-    <button class="front" data-photo="4" aria-label="放大看重修碑文"><img src="img/4.jpg" alt="石栏下的重修广润寺千佛楼碑记"><span>重修广润寺千佛楼碑记<svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg></span></button>
-    <h3>石碑上，校名换了好几回</h3>
+    <button class="front" data-photo="4" aria-label="放大看重修碑文"><img src="thumb/4.webp" loading="lazy" alt="石栏下的重修广润寺千佛楼碑记"><span>重修广润寺千佛楼碑记<svg class="ico" aria-hidden="true"><use href="#zoomIcon"/></svg></span></button>
+    <h3>刻在碑上的校史</h3>
     <p>碑文开头，讲的是东晋建寺的传说。从右往左读到中间，出现了1939年秋迁来的“侨光分校”。再往左，“战时补中”“三门简师”“三门初中”几个名字，挨着刻在一列里。</p>
     <p>有位校友回三门中学参加校庆，写下了一件碑上没有的小事。他上学那会儿，千佛楼就是学校的图书馆和阅览室。</p>
     <div class="actions"><button data-photo="0">看文保牌</button><button data-photo="6">读楼中纪事</button></div>
@@ -77,75 +95,51 @@
   </div>
  </section>
  <section class="band" id="culture"><div class="wrap">
-  <h2><i aria-hidden="true">肆</i>楼内造像与佛龛</h2>
-  <p>安放造像的地方叫龛（kān）。楼里有一面长龛，千尊玉佛各居一格。另有两处蓝底的佛龛，远看相像，抬头读一读匾上的四个字，就能分清。</p>
+  <div class="row"><h2>楼内佛龛</h2><button class="listen" data-track="culture">听介绍</button></div>
+  <p>龛（kān）是安放造像的地方。千佛龛沿墙排开，玉佛各坐一格。另两处佛龛都衬着蓝底，抬头读匾上的金字，便能分清。</p>
   <div class="shrines">
-   <button data-shrine="1"><img src="img/1.jpg" alt=""><b>千佛龛</b>一字长龛</button>
-   <button data-shrine="7"><img src="img/7.jpg" alt=""><b>释迦牟尼像</b>金色背光</button>
-   <button data-shrine="9"><img src="img/9.jpg" alt=""><b>全堂佛龛</b>正法久住</button>
-   <button data-shrine="10"><img src="img/10.jpg" alt=""><b>观音佛龛</b>普渡众生</button>
+   <button data-shrine="1"><img src="thumb/1.webp" loading="lazy" alt=""><b>千佛龛</b>一字长龛</button>
+   <button data-shrine="7"><img src="thumb/7.webp" loading="lazy" alt=""><b>释迦牟尼像</b>金色背光</button>
+   <button data-shrine="9"><img src="thumb/9.webp" loading="lazy" alt=""><b>全堂佛龛</b>正法久住</button>
+   <button data-shrine="10"><img src="thumb/10.webp" loading="lazy" alt=""><b>观音佛龛</b>普渡众生</button>
   </div>
-  <p class="hint">点开一处，细看造像，也读读它的来历。</p>
+  <p class="hint">点照片放大，听每尊造像的故事。</p>
  </div></section>
  <section class="wrap visit" id="share">
-  <div id="visit"><h2><i aria-hidden="true">伍</i>参观与分享</h2>
+  <div class="qr">
+   <h2>分享给亲友</h2>
+   <img id="qrImage" src="qr.png" alt="广润寺千佛楼导览二维码，长按可保存" width="264" height="264">
+   <p>长按二维码，选择“保存图片”</p>
+   <div class="actions"><button class="primary" id="saveQR">保存二维码</button><button id="largeQR">放大查看</button></div>
+  </div>
+  <div id="visit">
+   <h3>微信里怎么分享？</h3>
+   <p>点微信右上角的“···”，选“发送给朋友”。也可以把下面的网址复制给亲友。</p>
+   <a class="address" href="https://qianfolou.cn/">https://qianfolou.cn/</a>
+   <div class="actions"><button id="copylink">复制链接</button><button id="copytext">复制介绍和链接</button></div>
+   <div id="notice" role="status"></div>
+   <p id="intro" hidden>浙江省三门中学的校园里，留着一座清代的广润寺千佛楼。来看看檐下的花窗和楹联，读读楼前石碑上的校史。点“听介绍”还能听讲解。</p>
    <h3>到访之前</h3><p>千佛楼在浙江省台州市三门县海游街道，瑞云山南麓的浙江省三门中学校园内。</p>
    <p>学校有日常教学安排，到访前请先向学校了解开放情况。入校后请轻声交谈，勿触摸碑刻和造像，拍照时请避开师生。</p>
-   <h3>把导览发给亲友</h3><p>用微信打开本页，点右上角“···”，选择“发送给朋友”。也可以复制下面的链接发给亲友。</p>
-   <p class="address"><a href="https://qianfolou.cn/">https://qianfolou.cn/</a></p>
-   <div class="actions"><button id="copylink">复制链接</button><button id="copytext">复制微信介绍</button></div><div id="notice" role="status"></div>
-   <p id="intro" hidden>在浙江省三门中学校园里，有一座清代楼阁叫广润寺千佛楼。一起去看檐下的花窗和楹联，读读刻在楼前石碑上的校史。点“放大文字”，可以用大字阅读。</p>
-  </div>
-  <div class="qr"><img id="qrImage" src="qr.png" alt="扫码看广润寺千佛楼导览" width="248" height="248">
-   <p>微信扫一扫，手机上慢慢看</p><div class="actions"><button class="primary" id="saveQR">保存二维码</button><button id="largeQR">放大查看</button></div>
   </div>
  </section>
 </main>
-<footer><div class="wrap row"><a href="#top">返回顶部 ↑</a><span id="state" role="status"></span><div id="refresh" hidden><button onclick="location.reload()">导览已更新，点此查看</button></div></div></footer>
+<footer><div class="wrap row"><a href="#top">回到首页 ↑</a><span id="state" role="status"></span><div id="refresh" hidden><button onclick="location.reload()">导览已更新，点此查看</button></div></div></footer>
 <dialog id="qrPanel" aria-label="千佛楼二维码"><button id="closeQR">关闭</button><h3>广润寺千佛楼</h3><img id="largeCode" src="qr.png" alt="广润寺千佛楼二维码"><p>长按二维码，选择“保存图片”。如果没有弹出菜单，可以截屏保存。</p><a id="qrDownload" download="广润寺千佛楼二维码.png">下载原图</a></dialog>
 <dialog id="box" aria-labelledby="caption">
  <div class="toolbar"><span id="count"></span><button id="storySize" aria-pressed="false">大字</button><button id="zoom" aria-label="放大照片">放大</button><button id="closePhoto">关闭</button></div>
  <div id="view" tabindex="0" aria-label="照片"></div>
- <div id="story" tabindex="0" aria-live="polite"><h3 id="caption"></h3><div id="desc"></div></div>
+ <div id="story" tabindex="0" aria-live="polite"><div class="row captionLine"><h3 id="caption"></h3><button id="hearPhoto" class="listen">听图说</button></div><div id="desc"></div></div>
  <div class="steps"><button id="prev">上一张</button><button id="reading" aria-controls="story" aria-pressed="false">读全文</button><button class="primary" id="next">下一张</button></div>
 </dialog>
 <template id="record">
  <details id="reply-2004">
-  <summary>修缮档案 · 三文体〔2004〕81号</summary>
-  <div class="record" role="region" aria-label="批复解读和原件">
-   <h3>三门县文化体育局关于同意修建千佛楼的批复</h3>
-   <p class="issued">2004年12月21日　致三门中学</p>
-   <p>这份批复同意学校修缮已有的千佛楼。五条意见里，既有对古楼的保护，也有对学生上课的考虑。</p>
-   <p>古楼要保留原有风格，周边环境要与它协调。修缮前要先做规划设计，由具备相应资质的单位施工，修建领导小组负责管理，保证工程质量与安全。</p>
-   <p>第三条专门讲到校园。修建后的千佛楼须与教学区相对隔离。学生学习期间，千佛楼范围内不得做佛事、烧香烛。</p>
-   <div class="actions" role="group" aria-label="批复阅读方式">
-    <button id="readText" aria-pressed="true" aria-controls="transcript">读批复全文</button>
-    <button id="readScans" aria-pressed="false" aria-controls="scans">看两页原件</button>
-   </div>
-   <div id="transcript">
-    <div class="letterhead">三门县文化体育局文件</div>
-    <div class="docno">三文体〔2004〕81号</div>
-    <h4>三门县文化体育局关于同意修建千佛楼的批复</h4>
-    <p>三门中学：</p>
-    <p>你校《关于要求修建千佛楼的申请报告》（三中〔2004〕20号）收悉。经研究，现批复如下：</p>
-    <p>一、同意对三门中学内千佛楼进行修建。</p>
-    <p>二、必须按照国家《文物法》有关规定进行修建，保持千佛楼原建筑风格，周边环境必须与千佛楼相协调。</p>
-    <p>三、修建后的千佛楼必须与三门中学教学区相对隔离，学生学习期间在千佛楼范围内不得做佛事、烧香烛。</p>
-    <p>四、维修前必须做好规划设计工作、由有维修古建筑资质的单位施工，确保维修质量和施工安全。</p>
-    <p>五、千佛楼修建领导小组要切实履行职责，进行严格管理，确保修建工作圆满完成。</p>
-    <p>特此批复。</p>
-    <p class="signed">三门县文化体育局<br>二〇〇四年十二月二十一日</p>
-    <div class="docend">主题词：文物　修建　批复<br>抄送：市文体局文物处、县委办、县委宣传部、县人大办、县府办、县政协办<br>三门县文化体育局办公室　2004年12月21日印发<br>（共印8份）</div>
-   </div>
-   <div id="scans" hidden>
-    <button id="zoomScans" aria-pressed="false">放大原件</button>
-    <div id="paper" tabindex="0" aria-label="批复影印件，按页顺序排列">
-     <img src="records/2004-81-1.jpg" width="1261" height="1516" loading="lazy" alt="批复第1页，文号、标题和第一至第五条前半段">
-     <img src="records/2004-81-2.jpg" width="688" height="1036" loading="lazy" alt="批复第2页，第五条后半段、落款和印发信息">
-    </div>
-   </div>
-   <div class="actions"><button id="switchRecord">看两页原件</button><button id="closeRecord">收起批复</button></div>
+  <summary>查看原件</summary>
+  <div id="paper" tabindex="0" aria-label="修缮档案两页原件">
+   <img src="records/2004-81-1.jpg" alt="修缮档案原件第1页" width="1261" height="1516" loading="eager" fetchpriority="low">
+   <img src="records/2004-81-2.jpg" alt="修缮档案原件第2页" width="688" height="1036" loading="eager" fetchpriority="low">
   </div>
+  <div class="actions"><button id="zoomScans" aria-pressed="false">放大原件</button><button id="closeRecord">收起原件</button></div>
  </details>
 </template>
 <script src="content.js"></script>
